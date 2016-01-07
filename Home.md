@@ -24,3 +24,4 @@ req.end(cb(response){...});
 * pathname 相当于是 x$dbu.x$prog
 * noradle.request 接受到响应后，emit('response', response)
 * response.on('data', cb(data){...}) 可以接受到响应体数据流
+* response.on('readable', cb(){ response.read ... }); 使用 stream 提供的 read 来取数据，利用新版 stream 的好的机制
