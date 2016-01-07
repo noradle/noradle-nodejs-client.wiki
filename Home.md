@@ -30,3 +30,35 @@ req.end(cb(response){...});
 * options.connect = keepalive 代表执行完请求后，还要一直占有该 oSlot
 * request.on('continue') 后，client 才发送请求体，对于非常大的请求体可以防止服务器过载或被恶意攻击
 * http.request.on('socket') 对应 noradle.request.on('cSlot')，有了虚拟连接可用触发该事件
+
+```
+考虑模拟 node.js 的 http.request 接口                                         
+noradle.request({                                                      
+ 定位信息，dispatcher 的地址，相当于 node.js 的 host:port                           
+ method                                                                
+ url: 哪个库的哪个用户下的哪个过程 noradle://pdb1.noradle.com/demo1/index_b.d        
+ 特殊参数                                                                  
+ db : {                                                                
+   unique_name: 确定 data-guard 环境下，访问哪个 primay/standby 库                
+   instance: 确定在 RAC 环境下，访问哪个实例                                        
+ }                                                                     
+ headers : {                                                           
+   ...                                                                 
+ } *                                                                   
+}, function(response) {                                                
+   ...                                                                 
+   response.on('data', function(data)) {                               
+     ...                                                               
+   });                                                                 
+   response.on('end', function() {                                     
+     ...                                                               
+   });                                                                 
+})                                                                     
+.write(...)                                                            
+.end(...);                                                             
+                                                                       
+DBPools 是一个 hash，其中记录着所有 db key->dispatcher通道的映射关系                     
+                                                                       
+db_selector 代表一个 stream，可以用来发送请求信息的通道                                  
+noradle.request( db_selector 就可以从中找到指定的合适的 db，从其中发出请求)                 
+```
