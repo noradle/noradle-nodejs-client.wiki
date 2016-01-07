@@ -18,6 +18,8 @@ req.write(...);
 req.end(cb(response){...});
 ```
 
+* options.method 指定是否是只读请求，取值为 readonly,readwrite 两个
+* options.version 相当于是哪个版本，用于确保client/oracle的协议版本匹配
 * options.db 相当于 http host，指示目标 db 是哪个
 * pathname 相当于是 x$dbu.x$prog
 * noradle.request 接受到响应后，emit('response', response)
