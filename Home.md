@@ -25,3 +25,7 @@ req.end(cb(response){...});
 * noradle.request 接受到响应后，emit('response', response)
 * response.on('data', cb(data){...}) 可以接受到响应体数据流
 * response.on('readable', cb(){ response.read ... }); 使用 stream 提供的 read 来取数据，利用新版 stream 的好的机制
+* 使用 upgrade 方式建立 client 到 oracle 的双向连接，内部通信协议由应用自行定义
+* request.on('abort') 支持
+* options.connect = keepalive 代表执行完请求后，还要一直占有该 oSlot
+* request.on('continue') 后，client 才发送请求体，对于非常大的请求体可以防止服务器过载或被恶意攻击
