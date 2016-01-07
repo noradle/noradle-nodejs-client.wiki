@@ -29,3 +29,4 @@ req.end(cb(response){...});
 * request.on('abort') 支持
 * options.connect = keepalive 代表执行完请求后，还要一直占有该 oSlot
 * request.on('continue') 后，client 才发送请求体，对于非常大的请求体可以防止服务器过载或被恶意攻击
+* http.request.on('socket') 对应 noradle.request.on('cSlot')，有了虚拟连接可用触发该事件
